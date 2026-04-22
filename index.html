@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <title>Práctica 07 | Bitácora Firebase</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+</html>
+<body>
+
+<h1>Bitácora con Firebase</h1>
+
+<input id="nombre" placeholder="Nombre">
+<input id="grupo" placeholder="Grupo">
+<input id="fecha" type="date">
+
+<input id="actividad" placeholder="Actividad">
+<textarea id="descripcion" placeholder="Descripción"></textarea>
+<textarea id="resultado" placeholder="Resultado"></textarea>
+<textarea id="conclusion" placeholder="Conclusión"></textarea>
+
+<button id="btnGuardar">Guardar en Firebase</button>
+<button id="btnConsultar">Consultar registros</button>
+
+<pre id="salida"></pre>
+
+<!-- Firebase -->
+<script type="module">
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDafBP-yoZoyn_CEftrjBM1pUCD8NDK9Qc",
+  authDomain: "base-de-datos---act-27.firebaseapp.com",
+  projectId: "base-de-datos---act-27",
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+window.db =db;
+window.collection = collection;
+window.addDoc = addDoc;
+window.getDocs = getDocs;
+
+</script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
