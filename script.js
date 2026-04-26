@@ -29,7 +29,7 @@ btnGuardar.addEventListener("click", async () => {
     const datos = obtenerDatos();
 
     try {
-        await addDoc(collectoin(ab, "bitacoras"), datos);
+        await addDoc(collection(db, "bitacoras"), datos);
         alert("Datos guardados correctamente en Firebase");
     } catch (e) {
         alert("Error al guardar datos en Firebase" );
@@ -41,7 +41,7 @@ btnConsultar.addEventListener("click", async () => {
 
     salida.textContent = "Cargando datos...\n";
 
-    const querySnapshot = await getDocs(collection(ab, "bitacoras"));
+    const querySnapshot = await getDocs(collection(db, "bitacoras"));
 
     let texto ="";
 
@@ -52,7 +52,7 @@ btnConsultar.addEventListener("click", async () => {
 Nombre: ${d.nombre}
 Actividad: ${d.actividad}
 Grupo: ${d.grupo}
-/n`;
+\n`;
     });
     
     salida.textContent = texto;
