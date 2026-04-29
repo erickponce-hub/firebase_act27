@@ -1,26 +1,97 @@
 body {
-    font-family: Arial;
-    background: #f0f4f8;
-    padding: 20px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #3b82f6, #1e3a8a);
+    margin: 0;
+    padding: 0;
+    color: #333;
+}
+
+.container {
+    max-width: 600px;
+    margin: 40px auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+h1 {
+    text-align: center;
+    color: #1e3a8a;
+}
+
+h2 {
+    margin-top: 20px;
+    color: #2563eb;
 }
 
 input, textarea {
-    display: block;
-    margin: 10px 0;
+    width: 100%;
     padding: 10px;
-    width: 300px;
+    margin-top: 8px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+}
+
+textarea {
+    height: 80px;
+    resize: none;
+}
+
+.botones {
+    margin-top: 15px;
+    text-align: center;
 }
 
 button {
+    padding: 10px 15px;
     margin: 5px;
-    padding: 10px;
+    border: none;
+    border-radius: 8px;
     background: #2563eb;
     color: white;
-    border: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1e40af;
 }
 
 #salida {
-    background: white;
-    padding: 10px;
     margin-top: 20px;
+    background: #f9fafb;
+    padding: 15px;
+    border-radius: 8px;
+    white-space: pre-wrap;
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.tarjeta {
+    background: #f9fafb;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-left: 5px solid #2563eb;
+    transition: transform 0.2s;
+}
+
+.tarjeta:hover {
+    transform: scale(1.02);
+}
+
+.tarjeta h3 {
+    margin: 0 0 10px 0;
+    color: #1e3a8a;
+}
+
+.tarjeta p {
+    margin: 5px 0;
+    font-size: 14px;
 }

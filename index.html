@@ -1,37 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <title>Práctica 07 | Bitácora Firebase</title>
-        <link rel="stylesheet" href="styles.css">
-    </head>
-</html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Bitácora Firebase</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
 <body>
 
-<h1>Bitácora con Firebase</h1>
+<div class="container">
+    <h1>Bitácora de Prácticas</h1>
 
-<input id="nombre" placeholder="Nombre">
-<input id="grupo" placeholder="Grupo">
-<input id="fecha" type="date">
+    <div class="formulario">
 
-<input id="actividad" placeholder="Actividad">
-<textarea id="descripcion" placeholder="Descripción"></textarea>
-<textarea id="resultado" placeholder="Resultado"></textarea>
-<textarea id="conclusion" placeholder="Conclusión"></textarea>
+        <h2>Datos del alumno</h2>
+        <input id="nombre" placeholder="Nombre del alumno">
+        <input id="grupo" placeholder="Grupo">
+        <input id="fecha" type="date">
 
-<button id="btnGuardar">Guardar en Firebase</button>
-<button id="btnConsultar">Consultar registros</button>
+        <h2>Datos de la práctica</h2>
+        <input id="tema" placeholder="Tema">
+        <input id="lugar" placeholder="Lugar">
 
-<pre id="salida"></pre>
+        <textarea id="hallazgo" placeholder="Hallazgo"></textarea>
+        <textarea id="observaciones" placeholder="Observaciones"></textarea>
+
+        <div class="botones">
+            <button id="btnGuardar">Guardar</button>
+            <button id="btnConsultar">Consultar</button>
+        </div>
+    </div>
+
+    <div id="salida" class="tarjetas"></div>
+</div>
 
 <!-- Firebase -->
 <script type="module">
-
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore, collection, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDafBP-yoZoyn_CEftrjBM1pUCD8NDK9Qc",
+  apiKey: "TU_API_KEY",
   authDomain: "base-de-datos---act-27.firebaseapp.com",
   projectId: "base-de-datos---act-27",
 };
@@ -39,11 +48,10 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-window.db =db;
+window.db = db;
 window.collection = collection;
 window.addDoc = addDoc;
 window.getDocs = getDocs;
-
 </script>
 
 <script src="script.js"></script>
